@@ -77,3 +77,16 @@ Ask for a fresh summary anytime to see where your preparations stand.
 *Trip Planner: because the best trips start with a good plan.*
 
 </div>
+
+## How to run
+1. Start SQL Server in Docker (first time):
+   `docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=DawPassword1" -p 1433:1433 --name sql1 -d mcr.microsoft.com/mssql/server:2022-latest`
+   (afterwards: `docker start sql1`)
+2. `dotnet tool restore`
+3. `cd TripPlanner` → `dotnet ef database update`
+4. `dotnet run` → http://localhost:5085
+
+Test accounts: `admin@test.com` / `Admin1!`, `member@test.com` / `Member1!`
+
+## Git workflow
+`main` stays stable. One branch per Trello card (`feature-...`) → Pull Request → tested by the colleague → merge.
