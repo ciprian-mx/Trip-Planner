@@ -80,32 +80,21 @@ namespace TripPlanner.Areas.Identity.Pages.Account
             [StringLength(50, ErrorMessage = "Numele nu poate avea mai mult de 50 de caractere")]
             [Display(Name = "Nume")]
             public string LastName { get; set; }
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
-            [Required]
-            [EmailAddress]
-            [Display(Name = "Email")]
+            
+            [Required(ErrorMessage = "Adresa de e-mail este obligatorie")]
+            [EmailAddress(ErrorMessage = "Adresa de e-mail nu este validă")]
+            [Display(Name = "E-mail")]
             public string Email { get; set; }
 
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
-            [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [Required(ErrorMessage = "Parola este obligatorie")]
+            [StringLength(100, ErrorMessage = "Parola trebuie să aibă între {2} și {1} caractere", MinimumLength = 6)]
             [DataType(DataType.Password)]
-            [Display(Name = "Password")]
+            [Display(Name = "Parolă")]
             public string Password { get; set; }
 
-            /// <summary>
-            ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
-            ///     directly from your code. This API may change or be removed in future releases.
-            /// </summary>
             [DataType(DataType.Password)]
-            [Display(Name = "Confirm password")]
-            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            [Display(Name = "Confirmă parola")]
+            [Compare("Password", ErrorMessage = "Parolele nu coincid")]
             public string ConfirmPassword { get; set; }
         }
 
