@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace TripPlanner.Models;
 
-public class Trip
+public class Trip : IValidatableObject
 {
     [Key]
     public int Id { get; set; }
@@ -23,10 +23,12 @@ public class Trip
     public string Description { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Data de început este obligatorie")]
+    [DataType(DataType.Date)]
     [Display(Name = "Data de început")]
     public DateTime? StartDate { get; set; }
 
     [Required(ErrorMessage = "Data de sfârșit este obligatorie")]
+    [DataType(DataType.Date)]
     [Display(Name = "Data de sfârșit")]
     public DateTime? EndDate { get; set; }
 
@@ -36,4 +38,14 @@ public class Trip
     public virtual ApplicationUser? Organizer { get; set; }
 
     public virtual ICollection<TripParticipant> TripParticipants { get; set; } = new List<TripParticipant>();
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (StartDate.HasValue && EndDate.HasValue && EndDate < StartDate)
+        {
+            yield return new ValidationResult(
+                "Data de sfârșit nu poate fi înaintea datei de început",
+                new[] { nameof(EndDate) });
+        }
+    }
 }
