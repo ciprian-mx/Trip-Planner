@@ -19,22 +19,50 @@
 <p>
     <strong>Organizator:</strong> @Model.Organizer?.UserName<br />
     <h4 class="mt-4">Participanți (@Model.TripParticipants.Count)</h4>
-    <ul class="list-group mb-3">
-        @foreach (var p in Model.TripParticipants)
-        {
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                @p.User?.Email
-                @if (ViewBag.CanManage == true && p.UserId != Model.OrganizerId)
-                {
-                    <form asp-action="RemoveParticipant" asp-route-id="@Model.Id" method="post"
-                          onsubmit="return confirm('Elimini acest participant din călătorie?');">
-                        <input type="hidden" name="userId" value="@p.UserId" />
-                        <button type="submit" class="btn btn-sm btn-outline-danger">Elimină</button>
-                    </form>
-                }
-            </li>
-        }
-    </ul>
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Nume</th>
+                <th>E-mail</th>
+                <th>Rol în călătorie</th>
+                <th>Adăugat la</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.TripParticipants
+                                    .OrderByDescending(p => p.UserId == Model.OrganizerId)
+                                    .ThenBy(p => p.JoinedAt))
+            {
+                bool isOrganizer = p.UserId == Model.OrganizerId;
+                <tr class="@(isOrganizer ? "table-primary" : "")">
+                    <td>@(string.IsNullOrEmpty(p.User?.FirstName) ? "—" : p.User.FirstName + " " + p.User.LastName)</td>
+                    <td>@p.User?.Email</td>
+                    <td>
+                        @if (isOrganizer)
+                        {
+                            <span class="badge bg-primary">Organizator</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Participant</span>
+                        }
+                    </td>
+                    <td>@p.JoinedAt.ToString("dd.MM.yyyy")</td>
+                    <td class="text-end">
+                        @if (ViewBag.CanManage == true && !isOrganizer)
+                        {
+                            <form asp-action="RemoveParticipant" asp-route-id="@Model.Id" method="post"
+                                  onsubmit="return confirm('Elimini acest participant din călătorie?');">
+                                <input type="hidden" name="userId" value="@p.UserId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Elimină</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
 
     @if (ViewBag.CanManage == true)
     {
