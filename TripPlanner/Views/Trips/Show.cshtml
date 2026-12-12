@@ -18,7 +18,31 @@
 
 <p>
     <strong>Organizator:</strong> @Model.Organizer?.UserName<br />
-    <strong>Participanți:</strong> @Model.TripParticipants.Count
+    <h4 class="mt-4">Participanți (@Model.TripParticipants.Count)</h4>
+    <ul class="list-group mb-3">
+        @foreach (var p in Model.TripParticipants)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                @p.User?.Email
+                @if (ViewBag.CanManage == true && p.UserId != Model.OrganizerId)
+                {
+                    <form asp-action="RemoveParticipant" asp-route-id="@Model.Id" method="post"
+                          onsubmit="return confirm('Elimini acest participant din călătorie?');">
+                        <input type="hidden" name="userId" value="@p.UserId" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Elimină</button>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
+
+    @if (ViewBag.CanManage == true)
+    {
+        <form asp-action="AddParticipant" asp-route-id="@Model.Id" method="post" class="d-flex gap-2 mb-4">
+            <input type="email" name="email" class="form-control" placeholder="E-mailul utilizatorului" required />
+            <button type="submit" class="btn btn-success">Adaugă participant</button>
+        </form>
+    }
 </p>
 
 <h4 class="mt-4">Activități</h4>

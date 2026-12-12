@@ -78,6 +78,7 @@ public class TripsController : Controller
         Trip? trip = await db.Trips
             .Include(t => t.Organizer)
             .Include(t => t.TripParticipants)
+            .ThenInclude(tp => tp.User)
             .FirstOrDefaultAsync(t => t.Id == id);
 
         if (trip == null)
@@ -177,6 +178,98 @@ public class TripsController : Controller
         TempData["message"] = "Călătoria " + trip.Title + " a fost ștearsă";
         TempData["messageType"] = "alert-success";
         return RedirectToAction("Index");
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AddParticipant(int id, string? email)
+    {
+        Trip? trip = await db.Trips.FindAsync(id);
+        if (trip == null)
+        {
+            return NotFound();
+        }
+
+        // doar organizatorul și Adminul gestionează participanții
+        if (!await _access.CanManageAsync(id, User))
+        {
+            TempData["message"] = "Nu aveți dreptul să gestionați participanții acestei călătorii";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index");
+        }
+
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            TempData["message"] = "Introduceți adresa de e-mail a utilizatorului";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Show", new { id });
+        }
+
+        ApplicationUser? user = await db.Users.FirstOrDefaultAsync(u => u.Email == email.Trim());
+        if (user == null)
+        {
+            TempData["message"] = "Nu există niciun utilizator cu adresa " + email;
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Show", new { id });
+        }
+
+        // același utilizator nu poate fi adăugat de două ori
+        bool alreadyIn = await db.TripParticipants.AnyAsync(tp => tp.TripId == id && tp.UserId == user.Id);
+        if (alreadyIn)
+        {
+            TempData["message"] = user.Email + " face deja parte din călătorie";
+            TempData["messageType"] = "alert-warning";
+            return RedirectToAction("Show", new { id });
+        }
+
+        db.TripParticipants.Add(new TripParticipant
+        {
+            TripId = id,
+            UserId = user.Id,
+            JoinedAt = DateTime.Now
+        });
+        await db.SaveChangesAsync();
+
+        TempData["message"] = user.Email + " a fost adăugat în călătorie";
+        TempData["messageType"] = "alert-success";
+        return RedirectToAction("Show", new { id });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> RemoveParticipant(int id, string userId)
+    {
+        Trip? trip = await db.Trips.FindAsync(id);
+        if (trip == null)
+        {
+            return NotFound();
+        }
+
+        if (!await _access.CanManageAsync(id, User))
+        {
+            TempData["message"] = "Nu aveți dreptul să gestionați participanții acestei călătorii";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index");
+        }
+
+        // organizatorul nu poate fi eliminat
+        if (userId == trip.OrganizerId)
+        {
+            TempData["message"] = "Organizatorul nu poate fi eliminat din călătorie";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Show", new { id });
+        }
+
+        TripParticipant? participant = await db.TripParticipants.FindAsync(id, userId);
+        if (participant == null)
+        {
+            return NotFound();
+        }
+
+        db.TripParticipants.Remove(participant);
+        await db.SaveChangesAsync();
+
+        TempData["message"] = "Participantul a fost eliminat";
+        TempData["messageType"] = "alert-success";
+        return RedirectToAction("Show", new { id });
     }
 
 }
