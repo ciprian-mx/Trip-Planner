@@ -1,0 +1,38 @@
+@model IEnumerable<TripPlanner.Models.Trip>
+@{
+    ViewData["Title"] = "Călătoriile mele";
+}
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert @ViewBag.Alert">@ViewBag.Message</div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Călătoriile mele</h2>
+    <a asp-action="New" class="btn btn-primary">Călătorie nouă</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>Nu faci parte din nicio călătorie încă.</p>
+}
+
+<div class="row">
+    @foreach (var trip in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@trip.Title</h5>
+                    <p class="card-text">
+                        📍 @trip.Destination<br />
+                        📅 @trip.StartDate?.ToString("dd.MM.yyyy") – @trip.EndDate?.ToString("dd.MM.yyyy")<br />
+                        Organizator: @trip.Organizer?.UserName
+                    </p>
+                    <a asp-action="Show" asp-route-id="@trip.Id" class="btn btn-outline-primary">Deschide</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,27 @@
+@model TripPlanner.Models.Trip
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert @ViewBag.Alert">@ViewBag.Message</div>
+}
+
+<h2>@Model.Title</h2>
+<p class="text-muted">
+    📍 @Model.Destination ·
+    📅 @Model.StartDate?.ToString("dd.MM.yyyy") – @Model.EndDate?.ToString("dd.MM.yyyy")
+</p>
+
+<p>@Model.Description</p>
+
+<p>
+    <strong>Organizator:</strong> @Model.Organizer?.UserName<br />
+    <strong>Participanți:</strong> @Model.TripParticipants.Count
+</p>
+
+<h4 class="mt-4">Activități</h4>
+<p class="text-muted">Nu există activități încă.</p>
+
+<a asp-action="Index" class="btn btn-outline-secondary">Înapoi la călătorii</a>
