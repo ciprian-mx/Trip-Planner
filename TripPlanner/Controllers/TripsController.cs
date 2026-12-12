@@ -99,6 +99,84 @@ public class TripsController : Controller
             ViewBag.Alert = TempData["messageType"];
         }
 
+        ViewBag.CanManage = await _access.CanManageAsync(id, User);
+
         return View(trip);
     }
+
+    public async Task<IActionResult> Edit(int id)
+    {
+        Trip? trip = await db.Trips.FindAsync(id);
+        if (trip == null)
+        {
+            return NotFound();
+        }
+
+        if (!await _access.CanManageAsync(id, User))
+        {
+            TempData["message"] = "Nu aveți dreptul să modificați o călătorie care nu vă aparține";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index");
+        }
+
+        return View(trip);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(int id, Trip requestTrip)
+    {
+        Trip? trip = await db.Trips.FindAsync(id);
+        if (trip == null)
+        {
+            return NotFound();
+        }
+
+        if (!await _access.CanManageAsync(id, User))
+        {
+            TempData["message"] = "Nu aveți dreptul să modificați o călătorie care nu vă aparține";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index");
+        }
+
+        if (ModelState.IsValid)
+        {
+            trip.Title = requestTrip.Title;
+            trip.Destination = requestTrip.Destination;
+            trip.Description = requestTrip.Description;
+            trip.StartDate = requestTrip.StartDate;
+            trip.EndDate = requestTrip.EndDate;
+            await db.SaveChangesAsync();
+
+            TempData["message"] = "Călătoria a fost modificată";
+            TempData["messageType"] = "alert-success";
+            return RedirectToAction("Show", new { id = trip.Id });
+        }
+
+        return View(requestTrip);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Delete(int id)
+    {
+        Trip? trip = await db.Trips.FindAsync(id);
+        if (trip == null)
+        {
+            return NotFound();
+        }
+
+        if (!await _access.CanManageAsync(id, User))
+        {
+            TempData["message"] = "Nu aveți dreptul să ștergeți o călătorie care nu vă aparține";
+            TempData["messageType"] = "alert-danger";
+            return RedirectToAction("Index");
+        }
+
+        db.Trips.Remove(trip);
+        await db.SaveChangesAsync();
+
+        TempData["message"] = "Călătoria " + trip.Title + " a fost ștearsă";
+        TempData["messageType"] = "alert-success";
+        return RedirectToAction("Index");
+    }
+
 }
