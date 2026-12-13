@@ -1,7 +1,245 @@
 ﻿@{
-    ViewData["Title"] = "Acasă";
+    ViewData["Title"] = "Planifică împreună călătoria perfectă";
 }
-<div class="text-center">
-    <h1 class="display-4">Bine ai venit pe Trip Planner</h1>
-    <p>Planifică excursii în grup, împarte sarcinile și urmărește pregătirile.</p>
-</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+}
+
+<nav class="lp-dots" aria-label="Secțiunile paginii">
+    <a href="#start" class="active" aria-current="true"><span>Început</span></a>
+    <a href="#functionalitati"><span>Funcționalități</span></a>
+    <a href="#exemple"><span>Exemple</span></a>
+    <a href="#pareri"><span>Păreri</span></a>
+    <a href="#incepe"><span>Începe acum</span></a>
+</nav>
+
+<section id="start" data-lp-section class="lp-section lp-section--dark lp-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="lp-eyebrow">Planificare de grup, fără haos</span>
+                <h1>Toată gașca, <span>o singură</span> călătorie.</h1>
+                <p>
+                    Creează călătoria, invită-ți prietenii și împărțiți activitățile între voi.
+                    Fiecare știe ce are de făcut, iar voi vă bucurați de drum.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn lp-btn-accent" asp-area="Identity" asp-page="/Account/Register">Creează un cont
+                        gratuit</a>
+                        <a class="btn lp-btn-ghost" asp-area="Identity" asp-page="/Account/Login">Am deja cont</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <!-- Scena 3D: trei „cărți poștale” așezate la adâncimi diferite -->
+                    <div class="lp-stage" aria-hidden="true">
+                        <div class="lp-stage-inner">
+                            <div class="lp-postcard lp-postcard--back">
+                                <h3>🏔️ Weekend în Bucegi</h3>
+                                <div class="lp-meta">14 – 16 martie · 4 participanți</div>
+                                <div class="lp-task">Rezervare cabană <span
+                                    class="lp-status lp-status--done">Finalizată</span></div>
+                                    <div class="lp-task">Traseu Babele <span class="lp-status lp-status--todo">De făcut</span>
+                                    </div>
+                                </div>
+
+                                <div class="lp-postcard lp-postcard--mid">
+                                    <h3>🌊 Vacanță la Vama Veche</h3>
+                                    <div class="lp-meta">1 – 7 iulie · 6 participanți</div>
+                                    <div class="lp-task">Cort și saci de dormit <span class="lp-status lp-status--doing">În
+                                        desfășurare</span></div>
+                                        <div class="lp-task">Bilete de tren <span
+                                            class="lp-status lp-status--done">Finalizată</span></div>
+                                        </div>
+
+                                        <div class="lp-postcard lp-postcard--front">
+                                            <h3>🏛️ City break la Roma</h3>
+                                            <div class="lp-meta">Organizator: Ana · 5 participanți</div>
+                                            <div class="lp-task">Bilete Colosseum <span
+                                                class="lp-status lp-status--done">Finalizată</span></div>
+                                                <div class="lp-task">Cazare în Trastevere <span class="lp-status lp-status--doing">În
+                                                    desfășurare</span></div>
+                                                    <div class="lp-task">Tur Vatican <span class="lp-status lp-status--todo">De făcut</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="functionalitati" data-lp-section class="lp-section lp-section--light">
+                            <div class="container">
+                                <div class="text-center mb-5 lp-reveal">
+                                    <span class="lp-eyebrow">Ce poți face</span>
+                                    <h2 class="lp-title">Tot ce îi trebuie unui grup ca să plece la drum</h2>
+                                    <p class="lp-lead mx-auto">De la prima idee până la ultima zi de vacanță, totul stă într-un singur loc.</p>
+                                </div>
+
+                                <div class="row g-4">
+                                    <div class="col-md-6 col-lg-4 lp-reveal">
+                                        <div class="lp-feature">
+                                            <div class="lp-feature-icon">🗺️</div>
+                                            <h3>Creezi călătoria</h3>
+                                            <p>Alegi destinația, perioada și o scurtă descriere. Tu devii organizatorul și decizi cine
+                                                participă.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-lg-4 lp-reveal">
+                                            <div class="lp-feature">
+                                                <div class="lp-feature-icon">👥</div>
+                                                <h3>Inviți prietenii</h3>
+                                                <p>Adaugi participanții după adresa de e-mail. Fiecare vede doar călătoriile din care face parte.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-lg-4 lp-reveal">
+                                            <div class="lp-feature">
+                                                <div class="lp-feature-icon">✅</div>
+                                                <h3>Împărțiți activitățile</h3>
+                                                <p>Cazare, bilete, mâncare, trasee: fiecare activitate are un responsabil și un status clar.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-lg-4 lp-reveal">
+                                            <div class="lp-feature">
+                                                <div class="lp-feature-icon">💬</div>
+                                                <h3>Discutați în comentarii</h3>
+                                                <p>Ideile și întrebările rămân lângă activitatea la care se referă, nu pierdute într-un chat de
+                                                    grup.</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-lg-4 lp-reveal">
+                                                <div class="lp-feature">
+                                                    <div class="lp-feature-icon">📊</div>
+                                                    <h3>Vezi progresul</h3>
+                                                    <p>Un panou personal îți arată ce ai de făcut și cât de pregătită este fiecare călătorie.</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-lg-4 lp-reveal">
+                                                <div class="lp-feature">
+                                                    <div class="lp-feature-icon">✨</div>
+                                                    <h3>Rezumat cu AI</h3>
+                                                    <p>Primești pe scurt ce s-a stabilit deja și ce mai rămâne de pregătit înainte de plecare.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section id="exemple" data-lp-section class="lp-section lp-section--white">
+                                    <div class="container">
+                                        <div class="text-center mb-5 lp-reveal">
+                                            <span class="lp-eyebrow">Inspirație</span>
+                                            <h2 class="lp-title">Cum arată o călătorie planificată în Trip Planner</h2>
+                                            <p class="lp-lead mx-auto">Trei exemple de grupuri și cât de aproape sunt de plecare. Treci cu mouse-ul
+                                                peste carduri.</p>
+                                            </div>
+
+                                            <div class="row g-4">
+                                                <div class="col-md-4 lp-reveal">
+                                                    <div class="lp-tilt-wrap">
+                                                        <article class="lp-trip">
+                                                            <div class="lp-trip-cover lp-trip-cover--rome">🏛️</div>
+                                                            <div class="lp-trip-body">
+                                                                <h3>City break la Roma</h3>
+                                                                <div class="text-muted small">Roma, Italia · 4 zile</div>
+                                                                <div class="lp-avatars">
+                                                                    <span>AN</span><span>MI</span><span>RA</span><span>DO</span><span>+1</span>
+                                                                </div>
+                                                                <div class="lp-progress">
+                                                                    <div style="width: 75%"></div>
+                                                                </div>
+                                                                <div class="lp-progress-label">6 din 8 activități finalizate</div>
+                                                            </div>
+                                                        </article>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 lp-reveal">
+                                                    <div class="lp-tilt-wrap">
+                                                        <article class="lp-trip">
+                                                            <div class="lp-trip-cover lp-trip-cover--mountain">🏔️</div>
+                                                            <div class="lp-trip-body">
+                                                                <h3>Excursie în Munții Bucegi</h3>
+                                                                <div class="text-muted small">Bușteni, România · 3 zile</div>
+                                                                <div class="lp-avatars"><span>CI</span><span>AL</span><span>IO</span><span>BE</span></div>
+                                                                <div class="lp-progress">
+                                                                    <div style="width: 40%"></div>
+                                                                </div>
+                                                                <div class="lp-progress-label">2 din 5 activități finalizate</div>
+                                                            </div>
+                                                        </article>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 lp-reveal">
+                                                    <div class="lp-tilt-wrap">
+                                                        <article class="lp-trip">
+                                                            <div class="lp-trip-cover lp-trip-cover--sea">🌊</div>
+                                                            <div class="lp-trip-body">
+                                                                <h3>Tabără de vară la mare</h3>
+                                                                <div class="text-muted small">Vama Veche, România · 7 zile</div>
+                                                                <div class="lp-avatars">
+                                                                    <span>EL</span><span>VL</span><span>SO</span><span>TE</span><span>+2</span>
+                                                                </div>
+                                                                <div class="lp-progress">
+                                                                    <div style="width: 20%"></div>
+                                                                </div>
+                                                                <div class="lp-progress-label">2 din 10 activități finalizate</div>
+                                                            </div>
+                                                        </article>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                    <section id="pareri" data-lp-section class="lp-section lp-section--light">
+                                        <div class="container">
+                                            <div class="text-center mb-5 lp-reveal">
+                                                <span class="lp-eyebrow">Păreri</span>
+                                                <h2 class="lp-title">Pentru cine este Trip Planner</h2>
+                                                <span class="lp-demo-badge">Exemple demonstrative – vor fi înlocuite cu păreri reale de la
+                                                    utilizatori</span>
+                                                </div>
+
+                                                <div class="row g-4">
+                                                    <div class="col-md-4 lp-reveal">
+                                                        <blockquote class="lp-quote">
+                                                            <p>Înainte, organizarea unei excursii însemna zeci de mesaje. Acum fiecare își vede activitățile și
+                                                                nu mai uităm nimic.</p>
+                                                                <footer>Organizator de excursii la munte<small>exemplu de utilizator</small></footer>
+                                                            </blockquote>
+                                                        </div>
+                                                        <div class="col-md-4 lp-reveal">
+                                                            <blockquote class="lp-quote">
+                                                                <p>Îmi place că văd imediat ce mai e de făcut și cine se ocupă de bilete. Pregătirile merg mult mai
+                                                                    repede.</p>
+                                                                    <footer>Participant la un city break<small>exemplu de utilizator</small></footer>
+                                                                </blockquote>
+                                                            </div>
+                                                            <div class="col-md-4 lp-reveal">
+                                                                <blockquote class="lp-quote">
+                                                                    <p>Pentru tabăra de vară cu clasa am avut nevoie de o listă clară de sarcini. Aici totul e într-un
+                                                                        singur loc.</p>
+                                                                        <footer>Organizator de tabără<small>exemplu de utilizator</small></footer>
+                                                                    </blockquote>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </section>
+
+                                                    <section id="incepe" data-lp-section class="lp-section lp-section--dark">
+                                                        <div class="container text-center lp-reveal">
+                                                            <h2 class="display-6 fw-bold mb-3">Următoarea aventură începe cu un plan.</h2>
+                                                            <p class="mb-4" style="color: rgba(255,255,255,.85)">Contul este gratuit și durează mai puțin de un minut.</p>
+                                                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                                                <a class="btn lp-btn-accent" asp-area="Identity" asp-page="/Account/Register">Creează un cont</a>
+                                                                <a class="btn lp-btn-ghost" asp-area="Identity" asp-page="/Account/Login">Autentificare</a>
+                                                            </div>
+                                                        </div>
+                                                    </section>
+
+                                                    @section Scripts {
+                                                        <script src="~/js/landing.js" asp-append-version="true"></script>
+                                                    }
