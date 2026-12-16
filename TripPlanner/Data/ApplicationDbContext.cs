@@ -13,6 +13,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<Trip> Trips { get; set; }
     public DbSet<TripParticipant> TripParticipants { get; set; }
+    public DbSet<Activity> Activities { get; set; }
+    public DbSet<ActivityMedia> ActivityMedias { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -35,6 +37,23 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasOne(t => t.Organizer)
             .WithMany(u => u.OrganizedTrips)
             .HasForeignKey(t => t.OrganizerId);
-    }
 
+        modelBuilder.Entity<TripPlanner.Models.Activity>()
+            .HasOne(a => a.Trip)
+            .WithMany(t => t.Activities)
+            .HasForeignKey(a => a.TripId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<TripPlanner.Models.Activity>()
+            .HasOne(a => a.AssignedUser)
+            .WithMany()
+            .HasForeignKey(a => a.AssignedUserId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        modelBuilder.Entity<ActivityMedia>()
+            .HasOne(m => m.Activity)
+            .WithMany(a => a.MediaItems)
+            .HasForeignKey(m => m.ActivityId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
 }

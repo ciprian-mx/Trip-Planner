@@ -1,0 +1,20 @@
+@{
+    var message = TempData["message"]?.ToString() ?? ViewBag.Message?.ToString();
+    var messageType = (TempData["messageType"]?.ToString() ?? ViewBag.MessageType?.ToString() ?? "success").ToLowerInvariant();
+
+    var alertClass = messageType switch
+    {
+        "error" or "danger" => "alert-danger",
+        "warning" => "alert-warning",
+        "info" => "alert-info",
+        _ => "alert-success"
+    };
+}
+
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <div class="alert @alertClass alert-dismissible fade show shadow-sm mt-3" role="alert">
+        <span>@message</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Închide"></button>
+    </div>
+}

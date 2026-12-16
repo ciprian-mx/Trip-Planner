@@ -1,0 +1,104 @@
+@model TripPlanner.Models.Activity
+@using TripPlanner.Models
+@{
+    ViewData["Title"] = Model.Title;
+
+    var (badgeClass, statusText) = Model.Status switch
+    {
+        ActivityStatus.ToDo => ("bg-secondary", "De făcut"),
+        ActivityStatus.InProgress => ("bg-primary", "În desfășurare"),
+        ActivityStatus.Completed => ("bg-success", "Finalizată"),
+        _ => ("bg-info text-dark", Model.Status.ToString())
+    };
+}
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h2 class="mb-1">@Model.Title</h2>
+        @if (Model.Trip != null)
+        {
+            <p class="text-muted mb-0">
+                Călătoria:
+                <a asp-controller="Trips" asp-action="Show" asp-route-id="@Model.TripId">@Model.Trip.Title</a>
+            </p>
+        }
+    </div>
+    <span class="badge @badgeClass fs-6">@statusText</span>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Descriere</dt>
+            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Description) ? "Fără descriere." : Model.Description)</dd>
+
+            <dt class="col-sm-3">Data de început</dt>
+            <dd class="col-sm-9">@(Model.StartDate?.ToString("dd.MM.yyyy HH:mm") ?? "—")</dd>
+
+            <dt class="col-sm-3">Data de sfârșit</dt>
+            <dd class="col-sm-9">@(Model.EndDate?.ToString("dd.MM.yyyy HH:mm") ?? "—")</dd>
+
+            <dt class="col-sm-3">Responsabil</dt>
+            <dd class="col-sm-9">
+                @(Model.AssignedUser != null
+                    ? (!string.IsNullOrWhiteSpace(Model.AssignedUser.FirstName)
+                        ? $"{Model.AssignedUser.FirstName} {Model.AssignedUser.LastName}".Trim()
+                        : Model.AssignedUser.UserName)
+                    : "Nealocat")
+            </dd>
+
+            <dt class="col-sm-3">Ultima actualizare</dt>
+            <dd class="col-sm-9">@Model.UpdatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
+        </dl>
+    </div>
+</div>
+
+<h4 class="mb-3">Conținut media (@Model.MediaItems.Count)</h4>
+
+@if (!Model.MediaItems.Any())
+{
+    <p class="text-muted">Nu există elemente media atașate acestei activități.</p>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        @foreach (var media in Model.MediaItems)
+        {
+            var typeName = media.MediaType.ToString().ToLowerInvariant();
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">@media.MediaType</span>
+
+                        @if (typeName.Contains("image") || typeName.Contains("photo") || typeName.Contains("img"))
+                        {
+                            <div class="mb-2">
+                                <img src="@media.UrlOrPath" alt="@Model.Title" class="img-fluid rounded" />
+                            </div>
+                        }
+                        <div class="text-break">
+                            <a href="@media.UrlOrPath" target="_blank" rel="noopener noreferrer">@media.UrlOrPath</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<div class="d-flex flex-wrap gap-2">
+    <a asp-controller="Trips" asp-action="Show" asp-route-id="@Model.TripId" class="btn btn-outline-secondary">
+        Înapoi la călătorie
+    </a>
+
+    @if (ViewBag.CanManage == true)
+    {
+        <a asp-controller="Activities" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            Editează
+        </a>
+        <form asp-controller="Activities" asp-action="Delete" asp-route-id="@Model.Id" method="post"
+              onsubmit="return confirm('Ștergi această activitate?');">
+            <button type="submit" class="btn btn-danger">Șterge</button>
+        </form>
+    }
+</div>

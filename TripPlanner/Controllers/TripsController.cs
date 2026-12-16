@@ -55,20 +55,22 @@ public class TripsController : Controller
     public async Task<IActionResult> Index()
     {
         var userId = _userManager.GetUserId(User);
+        var isAdmin = User.IsInRole("Admin");
 
-        var trips = await db.Trips
+        var query = db.Trips
             .Include(t => t.Organizer)
             .Include(t => t.TripParticipants)
-            .Where(t => t.OrganizerId == userId
-                     || t.TripParticipants.Any(tp => tp.UserId == userId))
+            .AsQueryable();
+
+        if (!isAdmin)
+        {
+            query = query.Where(t => t.OrganizerId == userId
+                                     || t.TripParticipants.Any(tp => tp.UserId == userId));
+        }
+
+        var trips = await query
             .OrderBy(t => t.StartDate)
             .ToListAsync();
-
-        if (TempData.ContainsKey("message"))
-        {
-            ViewBag.Message = TempData["message"];
-            ViewBag.Alert = TempData["messageType"];
-        }
 
         return View(trips);
     }
@@ -79,6 +81,7 @@ public class TripsController : Controller
             .Include(t => t.Organizer)
             .Include(t => t.TripParticipants)
             .ThenInclude(tp => tp.User)
+            .Include(t => t.Activities)
             .FirstOrDefaultAsync(t => t.Id == id);
 
         if (trip == null)
@@ -86,18 +89,11 @@ public class TripsController : Controller
             return NotFound();
         }
 
-        // doar membrii călătoriei și Adminul au acces
         if (!await _access.CanViewAsync(id, User))
         {
             TempData["message"] = "Nu aveți acces la această călătorie";
             TempData["messageType"] = "alert-danger";
             return RedirectToAction("Index");
-        }
-
-        if (TempData.ContainsKey("message"))
-        {
-            ViewBag.Message = TempData["message"];
-            ViewBag.Alert = TempData["messageType"];
         }
 
         ViewBag.CanManage = await _access.CanManageAsync(id, User);

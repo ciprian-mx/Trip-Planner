@@ -38,7 +38,7 @@ public class Trip : IValidatableObject
     public virtual ApplicationUser? Organizer { get; set; }
 
     public virtual ICollection<TripParticipant> TripParticipants { get; set; } = new List<TripParticipant>();
-
+    public virtual ICollection<Activity> Activities { get; set; } = new List<Activity>();
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (StartDate.HasValue && EndDate.HasValue && EndDate < StartDate)

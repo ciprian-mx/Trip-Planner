@@ -1,11 +1,7 @@
 @model TripPlanner.Models.Trip
+@using TripPlanner.Models
 @{
     ViewData["Title"] = Model.Title;
-}
-
-@if (ViewBag.Message != null)
-{
-    <div class="alert @ViewBag.Alert">@ViewBag.Message</div>
 }
 
 <h2>@Model.Title</h2>
@@ -73,8 +69,80 @@
     }
 </p>
 
-<h4 class="mt-4">Activități</h4>
-<p class="text-muted">Nu există activități încă.</p>
+<div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+    <h4 class="mb-0">Activități (@Model.Activities.Count)</h4>
+    @if (ViewBag.CanManage == true)
+    {
+        <a asp-controller="Activities" asp-action="Create" asp-route-tripId="@Model.Id" class="btn btn-sm btn-success">
+            + Adaugă activitate
+        </a>
+    }
+</div>
+
+@if (!Model.Activities.Any())
+{
+    <p class="text-muted">Nu există activități încă.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Activitate</th>
+                <th>Perioadă</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var act in Model.Activities.OrderBy(a => a.StartDate))
+            {
+                var (badgeClass, statusText) = act.Status switch
+                {
+                    ActivityStatus.ToDo => ("bg-secondary", "De făcut"),
+                    ActivityStatus.InProgress => ("bg-primary", "În desfășurare"),
+                    ActivityStatus.Completed => ("bg-success", "Finalizată"),
+                    _ => ("bg-info text-dark", act.Status.ToString())
+                };
+
+                <tr>
+                    <td>
+                        <a asp-controller="Activities" asp-action="Show" asp-route-id="@act.Id"
+                           class="fw-semibold text-decoration-none">
+                            @act.Title
+                        </a>
+                        @if (!string.IsNullOrWhiteSpace(act.Description))
+                        {
+                            <div class="text-muted small">@act.Description</div>
+                        }
+                    </td>
+                    <td>
+                        @act.StartDate?.ToString("dd.MM.yyyy HH:mm") – @act.EndDate?.ToString("dd.MM.yyyy HH:mm")
+                    </td>
+                    <td>
+                        <span class="badge @badgeClass">@statusText</span>
+                    </td>
+                    <td class="text-end">
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-controller="Activities" asp-action="Show" asp-route-id="@act.Id"
+                               class="btn btn-sm btn-outline-primary">Detalii</a>
+
+                            @if (ViewBag.CanManage == true)
+                            {
+                                <a asp-controller="Activities" asp-action="Edit" asp-route-id="@act.Id"
+                                   class="btn btn-sm btn-warning">Editează</a>
+                                <form asp-controller="Activities" asp-action="Delete" asp-route-id="@act.Id" method="post"
+                                      onsubmit="return confirm('Ștergi această activitate?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Șterge</button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
 
 @if (ViewBag.CanManage == true)
 {
