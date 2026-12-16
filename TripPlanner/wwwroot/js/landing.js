@@ -1,4 +1,3 @@
-// Interacțiunile paginii de prezentare (landing page) – JavaScript simplu, fără biblioteci.
 (function () {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -12,7 +11,7 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("is-visible");
-                    revealObserver.unobserve(entry.target); // apare o singură dată
+                    revealObserver.unobserve(entry.target); 
                 }
             });
         }, { threshold: 0.15 });
@@ -36,7 +35,7 @@
                     });
                 }
             });
-        }, { rootMargin: "-45% 0px -45% 0px" }); // „mijlocul” ecranului
+        }, { rootMargin: "-45% 0px -45% 0px" }); 
         sections.forEach(section => sectionObserver.observe(section));
     }
 
@@ -49,7 +48,7 @@
     if (hero && stage) {
         hero.addEventListener("mousemove", e => {
             const rect = hero.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;   // între -0.5 și 0.5
+            const x = (e.clientX - rect.left) / rect.width - 0.5;   
             const y = (e.clientY - rect.top) / rect.height - 0.5;
             stage.style.setProperty("--ry", (-16 + x * 20) + "deg");
             stage.style.setProperty("--rx", (10 - y * 14) + "deg");
