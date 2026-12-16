@@ -185,7 +185,6 @@ public class TripsController : Controller
             return NotFound();
         }
 
-        // doar organizatorul și Adminul gestionează participanții
         if (!await _access.CanManageAsync(id, User))
         {
             TempData["message"] = "Nu aveți dreptul să gestionați participanții acestei călătorii";
@@ -208,7 +207,6 @@ public class TripsController : Controller
             return RedirectToAction("Show", new { id });
         }
 
-        // același utilizator nu poate fi adăugat de două ori
         bool alreadyIn = await db.TripParticipants.AnyAsync(tp => tp.TripId == id && tp.UserId == user.Id);
         if (alreadyIn)
         {
@@ -246,7 +244,6 @@ public class TripsController : Controller
             return RedirectToAction("Index");
         }
 
-        // organizatorul nu poate fi eliminat
         if (userId == trip.OrganizerId)
         {
             TempData["message"] = "Organizatorul nu poate fi eliminat din călătorie";
